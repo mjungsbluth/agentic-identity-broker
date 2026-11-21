@@ -8,8 +8,8 @@
     {
       "number": 4,
       "state": "commented",
-      "updated_at": "2026-11-20",
-      "note": "November 20 scan 44763388965 still reports only fast-xml-parser 5.11.1 -> 5.12.0. #8 head unchanged; no new response needed. Full scan against fix still pending."
+      "updated_at": "2026-11-21",
+      "note": "Latest scan 44915028565 still reports only XML parser 5.11.1 -> 5.12.0. Covered by blocked #8; no duplicate response. Whole-tree fix scan pending."
     },
     {
       "number": 11,
@@ -36,40 +36,10 @@
       "follow_up": null
     },
     {
-      "area": "dependencies",
-      "checked_at": "2026-11-20",
-      "result": "Security run 44763388965 scans ten manifests, reports only XML parser 5.11.1 -> 5.12.0 already covered by #8. No new finding or duplicate dependency PR.",
-      "follow_up": "Whole-tree scan against fix still needed."
-    },
-    {
       "area": "code",
       "checked_at": "2026-11-21",
       "result": "Task 5 inspected binary verifier: trimpath and stripped/debug checks already present; bash syntax passes. No useful production change. Task 9 fallback adds Helm telemetry rendering coverage only.",
       "follow_up": null
-    },
-    {
-      "area": "tests",
-      "checked_at": "2026-11-21",
-      "result": "Committed fb39024: seven Helm renders cover disabled master toggle, TLS-default gRPC/HTTPS, literal attribute/header keys, zero sampling, independent signal toggles and custom metric interval. Focused tests, fast race suite and self-contained integration suites pass.",
-      "follow_up": "Confirm publication of repo-assist/test-helm-telemetry-20261121 draft; avoid duplicate test change."
-    },
-    {
-      "area": "build",
-      "checked_at": "2026-11-21",
-      "result": "just check, build, test, test-integration and helm-lint pass. Initial cold build timed out, rerun succeeded. Full just verify stops at OSV querybatch certificate validation, exit 127; later tiers not reached.",
-      "follow_up": "Complete full verification in CI; no clean vulnerability verdict."
-    },
-    {
-      "area": "ci",
-      "checked_at": "2026-11-21",
-      "result": "Read all 146/74/74 check runs and separate empty statuses for #8/#10/#12. #8 docs passes, Dependency review/gate fail; #10/#12 docs and gates pass. No new human feedback.",
-      "follow_up": "Existing #8 maintainer settings and reconciliation handoff unchanged."
-    },
-    {
-      "area": "repo_assist_prs",
-      "checked_at": "2026-11-21",
-      "result": "Confirmed live draft #12 at c5d6aef, clean; replaced stale metrics publication priority. #8 still conflicted at 254006f; #10 clean at 1d2f574. One test-only draft prepared within capacity.",
-      "follow_up": "Confirm new Helm telemetry test draft publication."
     },
     {
       "area": "docs",
@@ -78,15 +48,51 @@
       "follow_up": null
     },
     {
+      "area": "performance",
+      "checked_at": "2026-11-21",
+      "result": "3f1fcb9 reuses stdlib literal replacer. Three benchmark runs: plain 1283-1346ns/6704B/6alloc -> 17.75-18.52ns/0B/0alloc; escaped 1313-1355ns/6712B/7alloc -> 28.10-30.13ns/8B/1alloc. Function-only, no end-to-end latency claim.",
+      "follow_up": "Confirm draft publication; review allocation regression guard."
+    },
+    {
+      "area": "repo_assist_prs",
+      "checked_at": "2026-11-21",
+      "result": "Confirmed draft #13 at 30bd4bf, clean; removed stale publication priority. #8 still conflicted at 254006f and maintainer-blocked; #10/#12 clean. One performance draft prepared within cap.",
+      "follow_up": "Confirm literal-escaping draft publication."
+    },
+    {
+      "area": "ci",
+      "checked_at": "2026-11-21",
+      "result": "Read all 146/74/74/123 checks and separate empty statuses for #8/#10/#12/#13. #13 unit/integration/E2E/container tests and gate pass. #10/#12 docs/gates pass; #8 Dependency review/gate fail. No human feedback.",
+      "follow_up": "Keep #8 rejected merge retries paused."
+    },
+    {
+      "area": "dependencies",
+      "checked_at": "2026-11-21",
+      "result": "Latest security run 44915028565 scans ten manifests; only XML parser finding covered by #8. Local OSV query TLS fails; no new verdict or scanner-control change.",
+      "follow_up": "Whole-tree scan against reconciled #8."
+    },
+    {
+      "area": "build",
+      "checked_at": "2026-11-21",
+      "result": "just check (0 lint issues), build, test and self-contained test-integration pass. Full just verify stops at OSV API certificate validation, exit127. Initial parallel verification exceeded harness timeout; direct reruns yielded results.",
+      "follow_up": "Complete full verification in CI; later full-gate tiers not reached."
+    },
+    {
+      "area": "tests",
+      "checked_at": "2026-11-21",
+      "result": "Allocation guard failed before implementation (6/7 allocations), passes after; literal round-trip edge cases run in parallel. Shared vectors and focused race tests pass. Fast race suite and self-contained integration pass.",
+      "follow_up": null
+    },
+    {
       "area": "hygiene",
       "checked_at": "2026-11-21",
-      "result": "Tasks 3 -> 2/1 read all six issue threads; all labelled, #4/#5 active fixes, #11 blocker unchanged. Task 5 -> 9 found test gap; no generic sweep needed. Test-only commit, clean working tree.",
+      "result": "Tasks6/8/2 completed: confirmed #13 publication, measured and fixed literal setup cost, read all six issue threads. All labelled; #4/#5 active fixes and #11 unchanged blocker. No substitutions/generic sweep after verified performance work. Two-file commit, clean tree.",
       "follow_up": null
     },
     {
       "area": "release",
       "checked_at": "2026-11-21",
-      "result": "Default branch recent commits maintain workflows; this run adds integration tests only. No separate product-release PR justified.",
+      "result": "Recent default commits maintain workflows; isolated micro-optimization does not warrant separate product-release preparation.",
       "follow_up": null
     }
   ],
@@ -103,9 +109,9 @@
       "note": "Whole-tree scan against #8 still required after maintainer reconciliation. Prior compiler-killed scanner run is not a clean verdict; no suppression or downgrade."
     },
     {
-      "task": 9,
-      "item": "helm-telemetry-tests-publication",
-      "note": "Confirm draft publication for repo-assist/test-helm-telemetry-20261121 at fb39024; do not duplicate coverage."
+      "task": 6,
+      "item": "literal-escaping-publication",
+      "note": "Confirm draft publication for repo-assist/perf-approval-literal-escaping-20261121 at 3f1fcb9. Do not duplicate optimization."
     }
   ]
 }
