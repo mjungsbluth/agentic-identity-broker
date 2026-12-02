@@ -2,7 +2,7 @@
   "version": 1,
   "cursors": {
     "labelling_after": null,
-    "investigation_after": null
+    "investigation_after": 14
   },
   "issues": [
     {
@@ -19,9 +19,9 @@
     },
     {
       "number": 14,
-      "state": "deferred",
-      "updated_at": "2026-12-01",
-      "note": "Read #14-20 execution-failure reports; latest job fails Execute Pi CLI while publishing succeeds. Root cause unestablished; do not assume common cause or duplicate #11. Investigate earliest #14 with bounded execution evidence before commenting."
+      "state": "commented",
+      "updated_at": "2026-12-02",
+      "note": "Original run 44998624683: sole inference request failed HTTP 429 quota exceeded; publishing succeeded. Submitted diagnosis. Follow-up 45063837862 and #15-20 are not yet attributed; no application fix or quota/credential changes."
     }
   ],
   "fixes": [
@@ -51,13 +51,7 @@
       "area": "performance",
       "checked_at": "2026-11-21",
       "result": "3f1fcb9 reuses stdlib literal replacer. Three benchmark runs: plain 1283-1346ns/6704B/6alloc -> 17.75-18.52ns/0B/0alloc; escaped 1313-1355ns/6712B/7alloc -> 28.10-30.13ns/8B/1alloc. Function-only, no end-to-end latency claim.",
-      "follow_up": "Confirm draft publication; review allocation regression guard."
-    },
-    {
-      "area": "ci",
-      "checked_at": "2026-11-21",
-      "result": "Read all 146/74/74/123 checks and separate empty statuses for #8/#10/#12/#13. #13 unit/integration/E2E/container tests and gate pass. #10/#12 docs/gates pass; #8 Dependency review/gate fail. No human feedback.",
-      "follow_up": "Keep #8 rejected merge retries paused."
+      "follow_up": "Historical benchmark only; candidate remains unpublished. Rebenchmark current code before implementation."
     },
     {
       "area": "build",
@@ -73,32 +67,38 @@
     },
     {
       "area": "code",
-      "checked_at": "2026-12-01",
-      "result": "Task5 inspected security-scan.sh: exceptions are module/advisory-specific, expire by UTC date, reject unknown failures. bash syntax passes; no justified refactor. No source changes.",
-      "follow_up": null
+      "checked_at": "2026-12-02",
+      "result": "Task5 read shared toolpattern matching, escaping, canonicalization and validation. No verified correctness change selected; per-call replacer remains an unpublished optimization candidate, not an applied improvement.",
+      "follow_up": "Rebenchmark candidate before proposing changes; do not infer missing branch publication."
     },
     {
       "area": "tests",
-      "checked_at": "2026-12-01",
-      "result": "Task9 local fallback read existing JWT validation assertions. Focused ValidateAccessToken test passes: valid, malformed, tampered, expired and wrong issuer. No duplicate test added; no full verification or exploit testing.",
+      "checked_at": "2026-12-02",
+      "result": "Task9 read toolpattern tests and shared vectors. Focused just test override passes with race detection: matching constraints, escaping, canonical values, invalid patterns and stable formatting. No source changes or duplicate tests added.",
       "follow_up": null
     },
     {
+      "area": "ci",
+      "checked_at": "2026-12-02",
+      "result": "Task2 original #14 run 44998624683: execution failed after sole inference request returned HTTP429 quota exceeded. Publishing succeeded. Submitted evidence-based comment; no cause inferred for follow-up or later reports.",
+      "follow_up": "Inspect follow-up 45063837862 before treating it as same incident; no provider probing."
+    },
+    {
       "area": "repo_assist_prs",
-      "checked_at": "2026-12-01",
-      "result": "Four open drafts #8/#10/#12/#13; #8 remains conflicted at 254006f. No human feedback in their comments. Exact prior performance-head PR search returns zero; branch absent locally. No CI-state claims refreshed.",
-      "follow_up": "Keep #8 rejected merge retries paused. Prior literal-escaping candidate is unpublished."
+      "checked_at": "2026-12-02",
+      "result": "Four open drafts #8/#10/#12/#13; #8 live head remains 254006f. Reread their issue comments: no human feedback. No PR checks refreshed or CI verdict claimed. No blocked push retry or duplicate PR.",
+      "follow_up": "Maintainer reconciliation of #8 remains pending."
     },
     {
       "area": "hygiene",
-      "checked_at": "2026-12-01",
-      "result": "Tasks3/2 investigated backlog, #4 changed scan evidence warranted one comment. Task5->9 assessed scanner and JWT tests; no generic sweep after substantive investigation. Submitted November closure and December rollover; no checked actions in #7. Working tree unchanged.",
-      "follow_up": "Investigate #14 execution failure; do not label #15-20 duplicates on metadata alone."
+      "checked_at": "2026-12-02",
+      "result": "Tasks5/9/2 completed as source/test assessment and substantive #14 diagnosis. No fallback sweep needed. Reread #21: no checked actions or comments; submitted format-normalized update carrying pending actions. Working tree unchanged; diff check passes.",
+      "follow_up": "Resume issue investigation after #14; inspect its linked follow-up separately."
     },
     {
       "area": "release",
-      "checked_at": "2026-12-01",
-      "result": "Investigation-only run with no new product change; no release-preparation PR warranted.",
+      "checked_at": "2026-12-02",
+      "result": "No product changes in this investigation-only run; no release-preparation PR warranted.",
       "follow_up": null
     }
   ],
@@ -116,13 +116,13 @@
     },
     {
       "task": 2,
-      "item": "issue-14-execution",
-      "note": "Investigate earliest execution failure #14. #15-20 share generic metadata, not proven root cause. Latest agent job fails at execution but downstream publishing succeeds; no speculative infrastructure changes."
+      "item": "failure-followups",
+      "note": "Original #14 run diagnosed as inference quota exhaustion. Inspect follow-up 45063837862, then #15-20 individually before duplicate classification. Do not retry provider calls or change safeguards as a diagnostic."
     },
     {
       "task": 10,
       "item": "literal-escaping-candidate",
-      "note": "No PR matches prior literal-escaping head search; no corresponding local/fetched branch. Prior 3f1fcb9 optimization is unpublished, not a maintainer review action. Recover only with original evidence; do not assume applied or duplicate a live PR."
+      "note": "Current EscapeLiteral still constructs strings.NewReplacer per call. No published candidate or recovered branch. Rebenchmark from current source before a focused PR; previous measurements are historical, not applied code."
     }
   ]
 }
