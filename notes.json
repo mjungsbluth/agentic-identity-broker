@@ -2,7 +2,7 @@
   "version": 1,
   "cursors": {
     "labelling_after": null,
-    "investigation_after": 14
+    "investigation_after": 15
   },
   "issues": [
     {
@@ -20,8 +20,14 @@
     {
       "number": 14,
       "state": "commented",
-      "updated_at": "2026-12-02",
-      "note": "Original run 44998624683: sole inference request failed HTTP 429 quota exceeded; publishing succeeded. Submitted diagnosis. Follow-up 45063837862 and #15-20 are not yet attributed; no application fix or quota/credential changes."
+      "updated_at": "2026-12-04",
+      "note": "Both runs now independently diagnosed: original 44998624683 and follow-up 45063837862 each sole inference request HTTP429 quota exceeded; publishing succeeded. Follow-up evidence included once in #15 diagnosis; no repeated #14 comment."
+    },
+    {
+      "number": 15,
+      "state": "commented",
+      "updated_at": "2026-12-04",
+      "note": "Submitted diagnosis for original 45137767207 and follow-up 45297074740: each sole inference request HTTP429 quota exceeded; publishing succeeded. No application fix or quota/credential/safeguard change. #16-20 still require evidence."
     }
   ],
   "fixes": [
@@ -66,39 +72,39 @@
       "follow_up": "Assess compatible dependency migration and reachability; do not extend exceptions automatically. #8 alone is insufficient."
     },
     {
-      "area": "code",
-      "checked_at": "2026-12-02",
-      "result": "Task5 read shared toolpattern matching, escaping, canonicalization and validation. No verified correctness change selected; per-call replacer remains an unpublished optimization candidate, not an applied improvement.",
-      "follow_up": "Rebenchmark candidate before proposing changes; do not infer missing branch publication."
+      "area": "tests",
+      "checked_at": "2026-12-04",
+      "result": "Task9 read redirect source, matching and private-use security cases. just GO_FAST_TEST_PACKAGES=./internal/domain/urivalidation test passes with race detection. No duplicate tests added.",
+      "follow_up": null
     },
     {
-      "area": "tests",
-      "checked_at": "2026-12-02",
-      "result": "Task9 read toolpattern tests and shared vectors. Focused just test override passes with race detection: matching constraints, escaping, canonical values, invalid patterns and stable formatting. No source changes or duplicate tests added.",
+      "area": "code",
+      "checked_at": "2026-12-04",
+      "result": "Task9 fallback5 inspected redirect parsing, authority validation and exact registration matching. Existing tests cover reviewed behavior; no verified code change selected.",
       "follow_up": null
     },
     {
       "area": "ci",
-      "checked_at": "2026-12-02",
-      "result": "Task2 original #14 run 44998624683: execution failed after sole inference request returned HTTP429 quota exceeded. Publishing succeeded. Submitted evidence-based comment; no cause inferred for follow-up or later reports.",
-      "follow_up": "Inspect follow-up 45063837862 before treating it as same incident; no provider probing."
+      "checked_at": "2026-12-04",
+      "result": "Independently read logs for #14 follow-up 45063837862 and both #15 runs 45137767207/45297074740: each sole inference request HTTP429 quota exceeded; publishing jobs succeeded. Submitted one #15 diagnosis.",
+      "follow_up": "Inspect #16-20 individually; no provider probing or safeguard changes."
     },
     {
       "area": "repo_assist_prs",
-      "checked_at": "2026-12-02",
-      "result": "Four open drafts #8/#10/#12/#13; #8 live head remains 254006f. Reread their issue comments: no human feedback. No PR checks refreshed or CI verdict claimed. No blocked push retry or duplicate PR.",
+      "checked_at": "2026-12-04",
+      "result": "Four open drafts #8/#10/#12/#13; #8 head still 254006f. No human feedback in their issue comments. No PR checks refreshed or CI verdict claimed. No blocked retry or duplicate PR.",
       "follow_up": "Maintainer reconciliation of #8 remains pending."
     },
     {
       "area": "hygiene",
-      "checked_at": "2026-12-02",
-      "result": "Tasks5/9/2 completed as source/test assessment and substantive #14 diagnosis. No fallback sweep needed. Reread #21: no checked actions or comments; submitted format-normalized update carrying pending actions. Working tree unchanged; diff check passes.",
-      "follow_up": "Resume issue investigation after #14; inspect its linked follow-up separately."
+      "checked_at": "2026-12-04",
+      "result": "Tasks1/2/9; Task9 fallback5. Submitted enhancement label for unlabelled PR#6; issues already labelled. Reread #21 and pending comments; no checked actions/human acknowledgements. Submitted monthly update. git diff --check passes; tree unchanged.",
+      "follow_up": "Resume investigation after #15; generic sweep unnecessary after substantive diagnosis."
     },
     {
       "area": "release",
-      "checked_at": "2026-12-02",
-      "result": "No product changes in this investigation-only run; no release-preparation PR warranted.",
+      "checked_at": "2026-12-04",
+      "result": "Investigation and triage only; no product changes warrant a release-preparation PR.",
       "follow_up": null
     }
   ],
@@ -117,7 +123,7 @@
     {
       "task": 2,
       "item": "failure-followups",
-      "note": "Original #14 run diagnosed as inference quota exhaustion. Inspect follow-up 45063837862, then #15-20 individually before duplicate classification. Do not retry provider calls or change safeguards as a diagnostic."
+      "note": "Both #14 runs and both #15 runs independently diagnosed as inference quota exhaustion. Resume with #16, then #17-20 individually; do not infer duplicates or retry provider calls."
     },
     {
       "task": 10,
