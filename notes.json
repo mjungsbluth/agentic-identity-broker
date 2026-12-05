@@ -2,7 +2,7 @@
   "version": 1,
   "cursors": {
     "labelling_after": null,
-    "investigation_after": 15
+    "investigation_after": 16
   },
   "issues": [
     {
@@ -28,6 +28,12 @@
       "state": "commented",
       "updated_at": "2026-12-04",
       "note": "Submitted diagnosis for original 45137767207 and follow-up 45297074740: each sole inference request HTTP429 quota exceeded; publishing succeeded. No application fix or quota/credential/safeguard change. #16-20 still require evidence."
+    },
+    {
+      "number": 16,
+      "state": "commented",
+      "updated_at": "2026-12-05",
+      "note": "Submitted one issue diagnosis plus run-status summary: 45375137810,45504209848,45583861572 each sole inference request HTTP429 quota exceeded; publishing/memory jobs succeeded. #17-20 still need evidence; no provider retries or safeguard changes."
     }
   ],
   "fixes": [
@@ -66,45 +72,45 @@
       "follow_up": "Complete full verification in CI; later full-gate tiers not reached."
     },
     {
-      "area": "dependencies",
-      "checked_at": "2026-12-01",
-      "result": "Nov30 scan 46492630871: XML parser plus 3 go-jose v3 advisories after Nov30 exceptions expired. Current advisory metadata has v4 fixes only. Source constructs fosite requests and uses jwx; not a new whole-program reachability verdict.",
-      "follow_up": "Assess compatible dependency migration and reachability; do not extend exceptions automatically. #8 alone is insufficient."
-    },
-    {
-      "area": "tests",
-      "checked_at": "2026-12-04",
-      "result": "Task9 read redirect source, matching and private-use security cases. just GO_FAST_TEST_PACKAGES=./internal/domain/urivalidation test passes with race detection. No duplicate tests added.",
-      "follow_up": null
-    },
-    {
       "area": "code",
       "checked_at": "2026-12-04",
       "result": "Task9 fallback5 inspected redirect parsing, authority validation and exact registration matching. Existing tests cover reviewed behavior; no verified code change selected.",
       "follow_up": null
     },
     {
+      "area": "dependencies",
+      "checked_at": "2026-12-05",
+      "result": "Fosite latest v0.49.0/master a5f0b09 still use jose/v3. Upstream #892 open/unmerged; inspected v4.1.6, Go1.24 and import/API changes. Broker Go1.27.4/headless ADR014. No released bump selected, dependency changes or fresh scan/reachability verdict.",
+      "follow_up": "Monitor upstream #892/release; assess broker compatibility once accepted. Maintainer decision required before an unreleased fork/replacement; do not extend exceptions."
+    },
+    {
       "area": "ci",
-      "checked_at": "2026-12-04",
-      "result": "Independently read logs for #14 follow-up 45063837862 and both #15 runs 45137767207/45297074740: each sole inference request HTTP429 quota exceeded; publishing jobs succeeded. Submitted one #15 diagnosis.",
-      "follow_up": "Inspect #16-20 individually; no provider probing or safeguard changes."
+      "checked_at": "2026-12-05",
+      "result": "Read all three #16 agent logs independently: 45375137810,45504209848,45583861572 each sole inference request HTTP429 quota exceeded, driver exit1; publishing/memory success, conclusion handles agent failure. Submitted run-status summary and one #16 issue comment.",
+      "follow_up": "Resume #17-20 individually; no provider probing or automatic retries."
     },
     {
       "area": "repo_assist_prs",
-      "checked_at": "2026-12-04",
-      "result": "Four open drafts #8/#10/#12/#13; #8 head still 254006f. No human feedback in their issue comments. No PR checks refreshed or CI verdict claimed. No blocked retry or duplicate PR.",
-      "follow_up": "Maintainer reconciliation of #8 remains pending."
+      "checked_at": "2026-12-05",
+      "result": "Read details/checks/statuses/comments/reviews for #8/10/12/13; no human feedback. Separate statuses empty; #10/12/13 CI gates pass. #8 dirty/head254006f unchanged; docs pass, Dependency review settings failure reconfirmed. No retry/repeated PR comment.",
+      "follow_up": "Maintainer reconciliation and repository-settings action for #8 remain pending."
+    },
+    {
+      "area": "tests",
+      "checked_at": "2026-12-05",
+      "result": "just GO_FAST_TEST_PACKAGES=./internal/domain/oauth2server test passes with race detection. Existing provider, client assertion and JWT tests exercised against unchanged dependencies; not migration or whole-program reachability evidence.",
+      "follow_up": null
     },
     {
       "area": "hygiene",
-      "checked_at": "2026-12-04",
-      "result": "Tasks1/2/9; Task9 fallback5. Submitted enhancement label for unlabelled PR#6; issues already labelled. Reread #21 and pending comments; no checked actions/human acknowledgements. Submitted monthly update. git diff --check passes; tree unchanged.",
-      "follow_up": "Resume investigation after #15; generic sweep unnecessary after substantive diagnosis."
+      "checked_at": "2026-12-05",
+      "result": "Tasks10/4/6: diagnosed #16; assessed upstream migration; maintained PR assessment. No substitutions/sweep needed after substantive work. Pending comments reread; no human acknowledgements/checked actions. Tree clean, diff check pass; no full check/build/verify.",
+      "follow_up": null
     },
     {
       "area": "release",
-      "checked_at": "2026-12-04",
-      "result": "Investigation and triage only; no product changes warrant a release-preparation PR.",
+      "checked_at": "2026-12-05",
+      "result": "Investigation and PR maintenance assessment only; no product changes warrant a release-preparation PR.",
       "follow_up": null
     }
   ],
@@ -118,12 +124,12 @@
     {
       "task": 10,
       "item": "issue-4-expired-jose",
-      "note": "Assess compatible fosite migration and refresh reachability evidence for go-jose v3 exceptions expired Nov30. Current advisories patch v4 only. Whole-tree scan still required after #8 reconciliation; no suppressions or forced module replacement."
+      "note": "Fosite latest0.49.0 still jose/v3; upstream ory/fosite#892 open/unmerged (v4.1.6, Go1.24, API/import changes). Monitor acceptance/release, then test broker compatibility. No fork/replacement or exception extension without maintainer decision; fresh reachability/full scan still required."
     },
     {
       "task": 2,
       "item": "failure-followups",
-      "note": "Both #14 runs and both #15 runs independently diagnosed as inference quota exhaustion. Resume with #16, then #17-20 individually; do not infer duplicates or retry provider calls."
+      "note": "All runs attached to #14-16 independently diagnosed as inference quota exhaustion. Resume #17, then #18-20 individually; no provider retries or assumptions of duplicates."
     },
     {
       "task": 10,
