@@ -58,10 +58,12 @@ func match(glob, s string) bool {
 	return globIndex == len(glob)
 }
 
+var literalReplacer = strings.NewReplacer("\\", "\\\\", "*", "\\*")
+
 // EscapeLiteral escapes '\' and '*' so that match(EscapeLiteral(s), s) is true and no other
 // string matches.
 func EscapeLiteral(s string) string {
-	return strings.NewReplacer("\\", "\\\\", "*", "\\*").Replace(s)
+	return literalReplacer.Replace(s)
 }
 
 // Canonical renders a decoded JSON argument value as the string globs are matched against.
