@@ -2,7 +2,7 @@
   "version": 1,
   "cursors": {
     "labelling_after": null,
-    "investigation_after": 16
+    "investigation_after": 17
   },
   "issues": [
     {
@@ -34,6 +34,12 @@
       "state": "commented",
       "updated_at": "2026-12-05",
       "note": "Submitted one issue diagnosis plus run-status summary: 45375137810,45504209848,45583861572 each sole inference request HTTP429 quota exceeded; publishing/memory jobs succeeded. #17-20 still need evidence; no provider retries or safeguard changes."
+    },
+    {
+      "number": 17,
+      "state": "commented",
+      "updated_at": "2026-12-05",
+      "note": "Submitted one diagnosis of original45709459637 and follow-ups45787484849/45901721764: each sole inference request HTTP429 quota exceeded; publishing/memory success. No provider retries or safeguard changes. Resume #18-20 individually."
     }
   ],
   "fixes": [
@@ -60,18 +66,6 @@
       "follow_up": null
     },
     {
-      "area": "performance",
-      "checked_at": "2026-11-21",
-      "result": "3f1fcb9 reuses stdlib literal replacer. Three benchmark runs: plain 1283-1346ns/6704B/6alloc -> 17.75-18.52ns/0B/0alloc; escaped 1313-1355ns/6712B/7alloc -> 28.10-30.13ns/8B/1alloc. Function-only, no end-to-end latency claim.",
-      "follow_up": "Historical benchmark only; candidate remains unpublished. Rebenchmark current code before implementation."
-    },
-    {
-      "area": "build",
-      "checked_at": "2026-11-21",
-      "result": "just check (0 lint issues), build, test and self-contained test-integration pass. Full just verify stops at OSV API certificate validation, exit127. Initial parallel verification exceeded harness timeout; direct reruns yielded results.",
-      "follow_up": "Complete full verification in CI; later full-gate tiers not reached."
-    },
-    {
       "area": "code",
       "checked_at": "2026-12-04",
       "result": "Task9 fallback5 inspected redirect parsing, authority validation and exact registration matching. Existing tests cover reviewed behavior; no verified code change selected.",
@@ -84,33 +78,45 @@
       "follow_up": "Monitor upstream #892/release; assess broker compatibility once accepted. Maintainer decision required before an unreleased fork/replacement; do not extend exceptions."
     },
     {
-      "area": "ci",
-      "checked_at": "2026-12-05",
-      "result": "Read all three #16 agent logs independently: 45375137810,45504209848,45583861572 each sole inference request HTTP429 quota exceeded, driver exit1; publishing/memory success, conclusion handles agent failure. Submitted run-status summary and one #16 issue comment.",
-      "follow_up": "Resume #17-20 individually; no provider probing or automatic retries."
-    },
-    {
       "area": "repo_assist_prs",
       "checked_at": "2026-12-05",
       "result": "Read details/checks/statuses/comments/reviews for #8/10/12/13; no human feedback. Separate statuses empty; #10/12/13 CI gates pass. #8 dirty/head254006f unchanged; docs pass, Dependency review settings failure reconfirmed. No retry/repeated PR comment.",
       "follow_up": "Maintainer reconciliation and repository-settings action for #8 remain pending."
     },
     {
+      "area": "performance",
+      "checked_at": "2026-12-05",
+      "result": "2dd2176 reuses literal replacer. 3 fresh samples plain1100-1764ns/6704B/6alloc ->18.06-18.56ns/0B/0alloc; escaped1062-1170ns/6720B/7alloc ->39.83-40.23ns/16B/1alloc. Function-only. Draft intent on repo-assist/perf-reuse-literal-replacer-20261205.",
+      "follow_up": "Confirm publication before proposing this candidate again; review draft and complete full verification in CI."
+    },
+    {
+      "area": "build",
+      "checked_at": "2026-12-05",
+      "result": "just fmt/check (0 lint issues), broker and ExtProc builds pass. Full verify first timed out compiling scanner; retry exits127 at OSV querybatch TLS certificate validation. No clean security verdict or later gate tiers; no safeguards changed.",
+      "follow_up": "Complete full just verify in CI with working OSV TLS; no local container runtime."
+    },
+    {
       "area": "tests",
       "checked_at": "2026-12-05",
-      "result": "just GO_FAST_TEST_PACKAGES=./internal/domain/oauth2server test passes with race detection. Existing provider, client assertion and JWT tests exercised against unchanged dependencies; not migration or whole-program reachability evidence.",
+      "result": "Test-first plain allocation regression fails at6 then passes at0. Exact escaping/parallel tests plus broker/ExtProc approval race suites pass. Full just test timed out initially; cached rerun passes. just test-integration passes.",
       "follow_up": null
+    },
+    {
+      "area": "ci",
+      "checked_at": "2026-12-05",
+      "result": "#17 three agent logs independently show sole request HTTP429 quota exceeded:45709459637/45787484849/45901721764. Execute Pi CLI fails; publishing/memory success; conclusion handles agent failure. Submitted diagnosis, no provider retries.",
+      "follow_up": "Resume #18-20 individually; account-level exhaustion cause and current recovery not established."
     },
     {
       "area": "hygiene",
       "checked_at": "2026-12-05",
-      "result": "Tasks10/4/6: diagnosed #16; assessed upstream migration; maintained PR assessment. No substitutions/sweep needed after substantive work. Pending comments reread; no human acknowledgements/checked actions. Tree clean, diff check pass; no full check/build/verify.",
+      "result": "Selected8/2/10: rebenchmarked and completed literal escaping backlog; diagnosed #17. No substitutions/sweep after substantive work. Only2 intended files committed; tree clean, diff check pass. Monthly actions reread; no human acknowledgements/checked actions.",
       "follow_up": null
     },
     {
       "area": "release",
       "checked_at": "2026-12-05",
-      "result": "Investigation and PR maintenance assessment only; no product changes warrant a release-preparation PR.",
+      "result": "Focused internal allocation optimization only; no API, dependency or schema changes. No separate release-preparation PR warranted by this work.",
       "follow_up": null
     }
   ],
@@ -129,12 +135,12 @@
     {
       "task": 2,
       "item": "failure-followups",
-      "note": "All runs attached to #14-16 independently diagnosed as inference quota exhaustion. Resume #17, then #18-20 individually; no provider retries or assumptions of duplicates."
+      "note": "All attached runs for #14-17 independently diagnosed as inference quota exhaustion. Resume #18, then #19-20; no provider retries or assumptions of duplicates."
     },
     {
       "task": 10,
       "item": "literal-escaping-candidate",
-      "note": "Current EscapeLiteral still constructs strings.NewReplacer per call. No published candidate or recovered branch. Rebenchmark from current source before a focused PR; previous measurements are historical, not applied code."
+      "note": "2dd2176 on repo-assist/perf-reuse-literal-replacer-20261205; draft PR submitted for publication at end of this run. Fresh benchmarks, check/build/race tests pass; full verify blocked OSV TLS. Confirm live publication before duplicate work."
     }
   ]
 }
