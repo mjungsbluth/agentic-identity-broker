@@ -2,7 +2,7 @@
   "version": 1,
   "cursors": {
     "labelling_after": null,
-    "investigation_after": 17
+    "investigation_after": null
   },
   "issues": [
     {
@@ -40,6 +40,24 @@
       "state": "commented",
       "updated_at": "2026-12-05",
       "note": "Submitted one diagnosis of original45709459637 and follow-ups45787484849/45901721764: each sole inference request HTTP429 quota exceeded; publishing/memory success. No provider retries or safeguard changes. Resume #18-20 individually."
+    },
+    {
+      "number": 18,
+      "state": "commented",
+      "updated_at": "2026-12-06",
+      "note": "Submitted one independent diagnosis:45971390848/46071883808/46126097383 each sole inference request HTTP429 quota exceeded; publishing/memory success. No application patch or safeguard change."
+    },
+    {
+      "number": 19,
+      "state": "commented",
+      "updated_at": "2026-12-06",
+      "note": "Submitted one independent diagnosis:46187364341/46240481571 each sole inference request HTTP429 quota exceeded; publishing/memory success. Account cause/recovery not established."
+    },
+    {
+      "number": 20,
+      "state": "commented",
+      "updated_at": "2026-12-06",
+      "note": "Submitted one independent diagnosis:46309486629/46387408907 each sole inference request HTTP429 quota exceeded; publishing/memory success. No provider retry."
     }
   ],
   "fixes": [
@@ -60,18 +78,6 @@
       "follow_up": null
     },
     {
-      "area": "docs",
-      "checked_at": "2026-11-21",
-      "result": "Metrics guide published as draft #12; current docs build and gate pass. Monthly summary pending reference corrected to actual PR. No duplicate documentation change.",
-      "follow_up": null
-    },
-    {
-      "area": "code",
-      "checked_at": "2026-12-04",
-      "result": "Task9 fallback5 inspected redirect parsing, authority validation and exact registration matching. Existing tests cover reviewed behavior; no verified code change selected.",
-      "follow_up": null
-    },
-    {
       "area": "dependencies",
       "checked_at": "2026-12-05",
       "result": "Fosite latest v0.49.0/master a5f0b09 still use jose/v3. Upstream #892 open/unmerged; inspected v4.1.6, Go1.24 and import/API changes. Broker Go1.27.4/headless ADR014. No released bump selected, dependency changes or fresh scan/reachability verdict.",
@@ -87,7 +93,7 @@
       "area": "performance",
       "checked_at": "2026-12-05",
       "result": "2dd2176 reuses literal replacer. 3 fresh samples plain1100-1764ns/6704B/6alloc ->18.06-18.56ns/0B/0alloc; escaped1062-1170ns/6720B/7alloc ->39.83-40.23ns/16B/1alloc. Function-only. Draft intent on repo-assist/perf-reuse-literal-replacer-20261205.",
-      "follow_up": "Confirm publication before proposing this candidate again; review draft and complete full verification in CI."
+      "follow_up": "Published draft #22/head5e4097e confirmed Dec6; do not duplicate. Maintainer review/full verification remain pending."
     },
     {
       "area": "build",
@@ -96,27 +102,39 @@
       "follow_up": "Complete full just verify in CI with working OSV TLS; no local container runtime."
     },
     {
-      "area": "tests",
+      "area": "release",
       "checked_at": "2026-12-05",
-      "result": "Test-first plain allocation regression fails at6 then passes at0. Exact escaping/parallel tests plus broker/ExtProc approval race suites pass. Full just test timed out initially; cached rerun passes. just test-integration passes.",
+      "result": "Focused internal allocation optimization only; no API, dependency or schema changes. No separate release-preparation PR warranted by this work.",
+      "follow_up": null
+    },
+    {
+      "area": "code",
+      "checked_at": "2026-12-06",
+      "result": "Task5 reviewed resource URI normalization: escaped paths, parse failure fallback and query/fragment preservation. Existing table assertions and fuzz seeds cover reviewed invariants; no justified refactor. Local fallback9 assessed same tests without duplicate additions.",
+      "follow_up": null
+    },
+    {
+      "area": "docs",
+      "checked_at": "2026-12-06",
+      "result": "Task7 compared configuration trust-anchor source/refresh sections with source.go and validator rules: exclusivity, inline bound rejection, file max(3xmin,1h), fixed JWT5m/15m cadence agree. No verified documentation correction selected; no filesystem/cluster QA.",
+      "follow_up": null
+    },
+    {
+      "area": "tests",
+      "checked_at": "2026-12-06",
+      "result": "just targeted urivalidation and trustanchor package suites pass with race detection (includes resource fuzz seeds, refresh-bound and local key-set invariants). git diff --check passes. No source changes/full build/full verify this investigation-only run.",
       "follow_up": null
     },
     {
       "area": "ci",
-      "checked_at": "2026-12-05",
-      "result": "#17 three agent logs independently show sole request HTTP429 quota exceeded:45709459637/45787484849/45901721764. Execute Pi CLI fails; publishing/memory success; conclusion handles agent failure. Submitted diagnosis, no provider retries.",
-      "follow_up": "Resume #18-20 individually; account-level exhaustion cause and current recovery not established."
+      "checked_at": "2026-12-06",
+      "result": "All7 attached runs for #18-20 independently show sole request HTTP429 quota exceeded and driver exit1; publishing/memory success. Submitted one diagnosis per issue. No retries, account-level cause or current recovery claim.",
+      "follow_up": "Failure backlog #14-20 diagnosed; re-engage only on new evidence/human activity."
     },
     {
       "area": "hygiene",
-      "checked_at": "2026-12-05",
-      "result": "Selected8/2/10: rebenchmarked and completed literal escaping backlog; diagnosed #17. No substitutions/sweep after substantive work. Only2 intended files committed; tree clean, diff check pass. Monthly actions reread; no human acknowledgements/checked actions.",
-      "follow_up": null
-    },
-    {
-      "area": "release",
-      "checked_at": "2026-12-05",
-      "result": "Focused internal allocation optimization only; no API, dependency or schema changes. No separate release-preparation PR warranted by this work.",
+      "checked_at": "2026-12-06",
+      "result": "Selected2/5/7: diagnosed #18-20; local5->9 reviewed resource tests. No sweep after substantive work. Draft #22/head5e4097e publication confirmed; queue item removed. Tree clean, no PR/release. Monthly reread: no checked actions/human acknowledgement.",
       "follow_up": null
     }
   ],
@@ -131,16 +149,6 @@
       "task": 10,
       "item": "issue-4-expired-jose",
       "note": "Fosite latest0.49.0 still jose/v3; upstream ory/fosite#892 open/unmerged (v4.1.6, Go1.24, API/import changes). Monitor acceptance/release, then test broker compatibility. No fork/replacement or exception extension without maintainer decision; fresh reachability/full scan still required."
-    },
-    {
-      "task": 2,
-      "item": "failure-followups",
-      "note": "All attached runs for #14-17 independently diagnosed as inference quota exhaustion. Resume #18, then #19-20; no provider retries or assumptions of duplicates."
-    },
-    {
-      "task": 10,
-      "item": "literal-escaping-candidate",
-      "note": "2dd2176 on repo-assist/perf-reuse-literal-replacer-20261205; draft PR submitted for publication at end of this run. Fresh benchmarks, check/build/race tests pass; full verify blocked OSV TLS. Confirm live publication before duplicate work."
     }
   ]
 }
