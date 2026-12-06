@@ -14,8 +14,8 @@
     {
       "number": 4,
       "state": "commented",
-      "updated_at": "2026-12-01",
-      "note": "Nov30 scan 46492630871 now has 3 go-jose v3 findings after exceptions expired, plus XML parser. Submitted assessment; no patched v3 in current advisories. #8 alone cannot clear scan. Need compatible migration and fresh reachability review; no automatic exception extension."
+      "updated_at": "2026-12-06",
+      "note": "Submitted Dec6 scan assessment:29 findings/15 package entries. New XML advisory affects #8 target5.12.0; requires5.12.1. Spawn/router ranges compatible; docs DOMPurify pinned. No duplicate fix, blocked merge retry, exploit test or exception extension."
     },
     {
       "number": 14,
@@ -66,8 +66,8 @@
       "pr": 8,
       "branch": "repo-assist/fix-issue-4-docs-xml-parser-ae28a5891f373502",
       "status": "open",
-      "updated_at": "2026-11-20",
-      "note": "Live head still 254006f; prior a1173ca publication rejected on workflow-file permission boundary. Conflicts remain. Do not retry or rewrite history. Maintainer reconciliation and Dependency review settings action needed."
+      "updated_at": "2026-12-06",
+      "note": "Head254006f unchanged; #8 still dirty/maintainer-blocked. Dec6 XML advisory also affects target5.12.0; next target5.12.1 after authorized reconciliation. Do not retry workflow-containing merge or duplicate PR."
     }
   ],
   "checks": [
@@ -76,18 +76,6 @@
       "checked_at": "2026-11-20",
       "result": "Helm lint and telemetry ConfigMap render pass; documented values produce enabled metrics, 30s export, gRPC collector endpoint, insecure=false. No collector/cluster execution.",
       "follow_up": null
-    },
-    {
-      "area": "dependencies",
-      "checked_at": "2026-12-05",
-      "result": "Fosite latest v0.49.0/master a5f0b09 still use jose/v3. Upstream #892 open/unmerged; inspected v4.1.6, Go1.24 and import/API changes. Broker Go1.27.4/headless ADR014. No released bump selected, dependency changes or fresh scan/reachability verdict.",
-      "follow_up": "Monitor upstream #892/release; assess broker compatibility once accepted. Maintainer decision required before an unreleased fork/replacement; do not extend exceptions."
-    },
-    {
-      "area": "repo_assist_prs",
-      "checked_at": "2026-12-05",
-      "result": "Read details/checks/statuses/comments/reviews for #8/10/12/13; no human feedback. Separate statuses empty; #10/12/13 CI gates pass. #8 dirty/head254006f unchanged; docs pass, Dependency review settings failure reconfirmed. No retry/repeated PR comment.",
-      "follow_up": "Maintainer reconciliation and repository-settings action for #8 remain pending."
     },
     {
       "area": "performance",
@@ -126,16 +114,28 @@
       "follow_up": null
     },
     {
+      "area": "dependencies",
+      "checked_at": "2026-12-06",
+      "result": "Dec6 scan47668247327 reports29 findings/15 package entries. Current advisories confirm XML5.12.1, spawn7.1.1, DOMPurify3.5.0, router7.18.5 targets. Manifest/lock metadata agree; docs DOMPurify pinned. No compatibility install or fresh reachability verdict.",
+      "follow_up": "Reconcile #8 with XML5.12.1, not5.12.0. Assess remaining npm updates separately; retain prior fosite migration hold. No exception extension."
+    },
+    {
+      "area": "repo_assist_prs",
+      "checked_at": "2026-12-06",
+      "result": "Read all5 drafts details/checks/statuses/comments/reviews/threads. #10/12/13/22 clean with passing CI gates; statuses empty, no human feedback. #8 dirty/head254006f unchanged; docs pass, Dependency review fails. No blocked-merge retry or redundant PR comment.",
+      "follow_up": "Maintainer reconciliation/settings work for #8; new XML advisory requires5.12.1. Drafts stay drafts."
+    },
+    {
       "area": "ci",
       "checked_at": "2026-12-06",
-      "result": "All7 attached runs for #18-20 independently show sole request HTTP429 quota exceeded and driver exit1; publishing/memory success. Submitted one diagnosis per issue. No retries, account-level cause or current recovery claim.",
-      "follow_up": "Failure backlog #14-20 diagnosed; re-engage only on new evidence/human activity."
+      "result": "Dec6 main Security scan failed at OSV:29 findings/15 package entries. Confirmed #22 CI gate and unit/integration/all3 E2E/container jobs pass. #9 original detector metadata shows independent engine_error; no threat/clean verdict or shared quota attribution.",
+      "follow_up": "Use whole-tree scan after compatible updates; PR CI success is not the scheduled OSV verdict."
     },
     {
       "area": "hygiene",
       "checked_at": "2026-12-06",
-      "result": "Selected2/5/7: diagnosed #18-20; local5->9 reviewed resource tests. No sweep after substantive work. Draft #22/head5e4097e publication confirmed; queue item removed. Tree clean, no PR/release. Monthly reread: no checked actions/human acknowledgement.",
-      "follow_up": null
+      "result": "Selected3/6/2: existing #4 fix/#11 hold deferred;3->2 investigated new scan and submitted one #4 assessment. Oldest issue sweep found no new human activity. bash -n scan script/diff check pass. No source changes/full gate/PR/release; no generic sweep after substantive work.",
+      "follow_up": "Refresh monthly scan targets and direct diagnosis links; no checked-off actions or human acknowledgements observed."
     }
   ],
   "completed_actions": [],
@@ -143,12 +143,17 @@
     {
       "task": 6,
       "item": "pr-8-maintainer-blocked",
-      "note": "Do not retry rejected workflow-containing merge. Wait for maintainer reconciliation via authorized workflow or authorization change; confirm live head before claiming an update."
+      "note": "Keep rejected merge retries paused. Maintainer reconciliation/settings action needed; new XML advisory also requires5.12.1 rather than #8 target5.12.0. Confirm live head before claiming applied updates."
     },
     {
       "task": 10,
       "item": "issue-4-expired-jose",
       "note": "Fosite latest0.49.0 still jose/v3; upstream ory/fosite#892 open/unmerged (v4.1.6, Go1.24, API/import changes). Monitor acceptance/release, then test broker compatibility. No fork/replacement or exception extension without maintainer decision; fresh reachability/full scan still required."
+    },
+    {
+      "task": 4,
+      "item": "issue-4-dec6-npm-patches",
+      "note": "Assess new npm findings: spawn7.1.1 both locks; router7.18.5 web; docs DOMPurify override3.5.0; proxy/terser/ws/glob/minimatch. Avoid duplicating #8; install/build/test and full scan required. Do not force incompatible overrides or extend exceptions."
     }
   ]
 }
