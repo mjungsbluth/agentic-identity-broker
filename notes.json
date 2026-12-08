@@ -14,8 +14,8 @@
     {
       "number": 4,
       "state": "commented",
-      "updated_at": "2026-12-07",
-      "note": "Cross-spawn-only fix a2402e2 prepared on repo-assist/eng-cross-spawn-20261207; both clean installs/builds/frontend tests pass; verify OSV TLS blocked. Draft/comment intended; confirm publication next run. Keep #8/#11 holds and expired-exception migration."
+      "updated_at": "2026-12-08",
+      "note": "Cross-spawn published#23/head629c04f; settings blocker diagnosed. DOMPurify3.5.0 draft/comment intended from3d17e64; confirm next run. Remaining npm+jose findings and #8 XML5.12.1 hold persist; no scan verdict."
     },
     {
       "number": 14,
@@ -84,12 +84,6 @@
       "follow_up": "Published draft #22/head5e4097e confirmed Dec6; do not duplicate. Maintainer review/full verification remain pending."
     },
     {
-      "area": "code",
-      "checked_at": "2026-12-06",
-      "result": "Task5 reviewed resource URI normalization: escaped paths, parse failure fallback and query/fragment preservation. Existing table assertions and fuzz seeds cover reviewed invariants; no justified refactor. Local fallback9 assessed same tests without duplicate additions.",
-      "follow_up": null
-    },
-    {
       "area": "docs",
       "checked_at": "2026-12-06",
       "result": "Task7 compared configuration trust-anchor source/refresh sections with source.go and validator rules: exclusivity, inline bound rejection, file max(3xmin,1h), fixed JWT5m/15m cadence agree. No verified documentation correction selected; no filesystem/cluster QA.",
@@ -102,40 +96,46 @@
       "follow_up": "Use whole-tree scan after compatible updates; PR CI success is not the scheduled OSV verdict."
     },
     {
-      "area": "dependencies",
-      "checked_at": "2026-12-07",
-      "result": "Prepared a2402e2 on repo-assist/eng-cross-spawn-20261207: only cross-spawn7.0.6->7.1.1 in both npm locks. Registry metadata/current3 GHSA ranges agree; clean installs and npm trees pass. Separate from #8 XML fix.",
-      "follow_up": "Confirm draft publication by branch; no whole-tree OSV verdict (TLS). Next: DOMPurify3.5.0, router7.18.5, proxy/terser/ws/glob/minimatch; do not duplicate #8 or force overrides."
-    },
-    {
-      "area": "build",
-      "checked_at": "2026-12-07",
-      "result": "just check (0 lint issues), broker build, frontend production/instrumented builds and docs build pass. ESLint0 errors/2 existing warnings; docs existing CSS warning. Initial docs/check attempts timed out; reruns pass.",
-      "follow_up": "Full just verify stops at OSV querybatch TLS certificate validation (exit127), after gosec/govulncheck. Later test tiers not reached; do not disable TLS or scanner gates."
-    },
-    {
-      "area": "tests",
-      "checked_at": "2026-12-07",
-      "result": "just web-test:29 files/261 tests pass. Lock version assertion red before edit/green after; npm ci and npm ls both projects pass. git diff --check passes. No exploit payloads or new production/test APIs.",
-      "follow_up": "Full verify later tiers need CI; no backend runtime changes in two-lockfile dependency update."
-    },
-    {
-      "area": "repo_assist_prs",
-      "checked_at": "2026-12-07",
-      "result": "All5 drafts details/checks/statuses/comments/reviews/threads read. #10/12/13/22 clean/passing CI gates; statuses empty/no new human feedback. #8 dirty/head254006f unchanged; docs pass/Dependency review fails. No blocked retry.",
-      "follow_up": "Maintainer reconciliation/settings for #8; XML target5.12.1. Sixth draft intended for cross-spawn only, within scheduled capacity."
-    },
-    {
-      "area": "hygiene",
-      "checked_at": "2026-12-07",
-      "result": "Tasks3/6/4:3->2 oldest-first investigation found active fixes/maintainer holds/no new human input. Task4 advanced queued cross-spawn update. No generic sweep after substantive work. Tree clean after focused commit.",
-      "follow_up": "Monthly summary reread: no checked actions/human comments. Preserve pending actions; confirm submitted draft/comment next run."
-    },
-    {
       "area": "release",
       "checked_at": "2026-12-07",
       "result": "Focused build-tool transitive npm update only; no API/schema/runtime feature change. No separate release-preparation PR warranted.",
       "follow_up": null
+    },
+    {
+      "area": "dependencies",
+      "checked_at": "2026-12-08",
+      "result": "Prepared3d17e64 DOMPurify3.4.17->3.5.0 override+lock only; current GHSA-hrxw-jjj6-2g2j fixed3.5.0. Mermaid/Redoc dedupe; npm ci passes. Cross-spawn draft#23/head629c04f confirmed. Fosite latest0.49.0/#892 still unmerged.",
+      "follow_up": "Confirm DOMPurify draft by branch repo-assist/fix-issue-4-docs-dompurify-20261208; do not duplicate. Remaining router/proxy/terser/ws/glob/minimatch, #8 XML5.12.1 and jose require follow-up/full scan."
+    },
+    {
+      "area": "build",
+      "checked_at": "2026-12-08",
+      "result": "Docs build, frontend production/instrumented builds, broker build and just check pass. npm docs-install reformatted lock only; semantic equality verified, original whitespace restored. Frontend lint0errors/2existing warnings; docs existing CSS warning.",
+      "follow_up": "Full just verify fails at OSV API TLS certificate validation(exit127), after static/gosec/govulncheck. No TLS bypass or clean scan; later tiers not reached."
+    },
+    {
+      "area": "tests",
+      "checked_at": "2026-12-08",
+      "result": "261frontend tests/29files pass. Focused urivalidation race suite passes; inspected CIMD whole-segment and escape rejection assertions. DOMPurify version assertion red before update/green after; npm ci/tree and diff checks pass.",
+      "follow_up": "No exploit payload or production test API. Full verify later tiers require CI."
+    },
+    {
+      "area": "code",
+      "checked_at": "2026-12-08",
+      "result": "Task5 reviewed scanner extraction/expiring module exceptions: no justified refactor. Local fallback9 inspected CIMD pattern whole-segment, host equality and escape assertions; no duplicate tests added.",
+      "follow_up": null
+    },
+    {
+      "area": "repo_assist_prs",
+      "checked_at": "2026-12-08",
+      "result": "6published drafts confirmed; no human PR comments. #23 check runs/statuses read: test/build tiers pass; Dependency review/CI gate fail. Log confirms repository Dependency graph/support settings blocker; one comment submitted, no push.",
+      "follow_up": "Maintain #8 merge hold. Confirm DOMPurify draft/comment publication; seventh draft intended within cap. Maintainer settings action for #23."
+    },
+    {
+      "area": "hygiene",
+      "checked_at": "2026-12-08",
+      "result": "Selected10/5/3: queued DOMPurify remediation advanced;5->9 inspection only. No generic sweep after substantive fix. Clean focused commit; monthly reread no checked actions/comments; corrected#23 publication links.",
+      "follow_up": "No separate release PR for docs-only transitive security fix. Keep issue4 open; do not extend exceptions or retry blocked merge."
     }
   ],
   "completed_actions": [],
@@ -153,7 +153,7 @@
     {
       "task": 4,
       "item": "issue-4-dec6-npm-patches",
-      "note": "Cross-spawn draft intended separately (see dependencies check); confirm by branch, do not duplicate. Next assess docs DOMPurify3.5.0, router7.18.5, proxy/terser/ws/glob/minimatch with installs/builds/tests. Keep #8 XML reconciliation maintainer-owned; full scan remains required."
+      "note": "Cross-spawn#23 published. Confirm DOMPurify draft3d17e64 by branch; then assess router7.18.5/proxy/terser/ws/glob/minimatch compatibility. Keep#8 XML reconciliation maintainer-owned; full scan required."
     }
   ]
 }
