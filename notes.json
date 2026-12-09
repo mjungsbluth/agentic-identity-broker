@@ -14,8 +14,8 @@
     {
       "number": 4,
       "state": "commented",
-      "updated_at": "2026-12-08",
-      "note": "Cross-spawn published#23/head629c04f; settings blocker diagnosed. DOMPurify3.5.0 draft/comment intended from3d17e64; confirm next run. Remaining npm+jose findings and #8 XML5.12.1 hold persist; no scan verdict."
+      "updated_at": "2026-12-09",
+      "note": "Router7.18.5 fix c03be16 prepared on repo-assist/fix-issue-4-react-router-20261208; draft/comment submitted this run. DOMPurify#24/head ebe5007 confirmed. Keep open: remaining npm+jose findings/#8 hold; no clean scan."
     },
     {
       "number": 14,
@@ -91,51 +91,51 @@
     },
     {
       "area": "ci",
-      "checked_at": "2026-12-06",
-      "result": "Dec6 main Security scan failed at OSV:29 findings/15 package entries. Confirmed #22 CI gate and unit/integration/all3 E2E/container jobs pass. #9 original detector metadata shows independent engine_error; no threat/clean verdict or shared quota attribution.",
-      "follow_up": "Use whole-tree scan after compatible updates; PR CI success is not the scheduled OSV verdict."
+      "checked_at": "2026-12-09",
+      "result": "Dec8 scheduled scan48130076792 still29 findings/15 package entries; router7.18.5 targets two. #24 check runs/statuses read: docs pass, test tiers skipped, Dependency review/CI gate fail. Log independently confirms repository settings/support blocker.",
+      "follow_up": "No infrastructure-only push; settings diagnosis submitted to#24. Whole-tree scan still required."
     },
     {
       "area": "release",
-      "checked_at": "2026-12-07",
-      "result": "Focused build-tool transitive npm update only; no API/schema/runtime feature change. No separate release-preparation PR warranted.",
+      "checked_at": "2026-12-09",
+      "result": "Patch-level router dependency remediation only; no API/schema/feature change. No separate release-preparation PR warranted.",
       "follow_up": null
     },
     {
       "area": "dependencies",
-      "checked_at": "2026-12-08",
-      "result": "Prepared3d17e64 DOMPurify3.4.17->3.5.0 override+lock only; current GHSA-hrxw-jjj6-2g2j fixed3.5.0. Mermaid/Redoc dedupe; npm ci passes. Cross-spawn draft#23/head629c04f confirmed. Fosite latest0.49.0/#892 still unmerged.",
-      "follow_up": "Confirm DOMPurify draft by branch repo-assist/fix-issue-4-docs-dompurify-20261208; do not duplicate. Remaining router/proxy/terser/ws/glob/minimatch, #8 XML5.12.1 and jose require follow-up/full scan."
+      "checked_at": "2026-12-09",
+      "result": "c03be16 raises react-router-dom minimum to ^7.18.5 and locks router/dom7.18.5; all non-router records unchanged. Both current advisories fixed7.18.5; no exploitability claim for BrowserRouter SPA. DOMPurify#24 confirmed.",
+      "follow_up": "Confirm router draft publication by branch repo-assist/fix-issue-4-react-router-20261208; do not duplicate. Remaining proxy/terser/ws/glob/minimatch, XML5.12.1/#8 hold and jose require work/full scan."
     },
     {
       "area": "build",
-      "checked_at": "2026-12-08",
-      "result": "Docs build, frontend production/instrumented builds, broker build and just check pass. npm docs-install reformatted lock only; semantic equality verified, original whitespace restored. Frontend lint0errors/2existing warnings; docs existing CSS warning.",
-      "follow_up": "Full just verify fails at OSV API TLS certificate validation(exit127), after static/gosec/govulncheck. No TLS bypass or clean scan; later tiers not reached."
+      "checked_at": "2026-12-09",
+      "result": "Clean frontend npm ci, production/instrumented builds, docs build, broker build and just check pass. Frontend lint0errors/2existing warnings; existing docs CSS warning. Docs-install lock formatting semantically unchanged and restored.",
+      "follow_up": "Full just verify stops at OSV API TLS certificate validation(exit127) after static/gosec/govulncheck; later tiers not reached. No bypass or clean scan."
     },
     {
       "area": "tests",
-      "checked_at": "2026-12-08",
-      "result": "261frontend tests/29files pass. Focused urivalidation race suite passes; inspected CIMD whole-segment and escape rejection assertions. DOMPurify version assertion red before update/green after; npm ci/tree and diff checks pass.",
-      "follow_up": "No exploit payload or production test API. Full verify later tiers require CI."
+      "checked_at": "2026-12-09",
+      "result": "Router version assertion fails before update and passes after. All261 frontend tests/29files pass, including App route suite. npm ls resolves both router packages7.18.5. Semantic lock assertions/diff checks pass.",
+      "follow_up": "Full integration/E2E remain for CI; no application/API/test helper changes."
     },
     {
       "area": "code",
-      "checked_at": "2026-12-08",
-      "result": "Task5 reviewed scanner extraction/expiring module exceptions: no justified refactor. Local fallback9 inspected CIMD pattern whole-segment, host equality and escape assertions; no duplicate tests added.",
+      "checked_at": "2026-12-09",
+      "result": "Task5 inspected API-cache key/TTL/wildcard invalidation and consent session-token cache bypass. No justified low-risk refactor selected. Local fallback9 read App route assertions and ran full frontend suite rather than adding duplicate tests.",
       "follow_up": null
     },
     {
       "area": "repo_assist_prs",
-      "checked_at": "2026-12-08",
-      "result": "6published drafts confirmed; no human PR comments. #23 check runs/statuses read: test/build tiers pass; Dependency review/CI gate fail. Log confirms repository Dependency graph/support settings blocker; one comment submitted, no push.",
-      "follow_up": "Maintain #8 merge hold. Confirm DOMPurify draft/comment publication; seventh draft intended within cap. Maintainer settings action for #23."
+      "checked_at": "2026-12-09",
+      "result": "7 published drafts confirmed incl#24/head ebe5007; no human#24 comments. Router c03be16 draft intended as eighth, only1 new PR. #8 merge hold unchanged. #24 settings blocker comment submitted after reading checks+statuses/log.",
+      "follow_up": "Confirm router publication next run. Maintenance-only at8 open Repo Assist PRs; prioritize review/maintenance rather than more drafts."
     },
     {
       "area": "hygiene",
-      "checked_at": "2026-12-08",
-      "result": "Selected10/5/3: queued DOMPurify remediation advanced;5->9 inspection only. No generic sweep after substantive fix. Clean focused commit; monthly reread no checked actions/comments; corrected#23 publication links.",
-      "follow_up": "No separate release PR for docs-only transitive security fix. Keep issue4 open; do not extend exceptions or retry blocked merge."
+      "checked_at": "2026-12-09",
+      "result": "Selected2/5/3: investigated updated#4 scan and implemented queued router patch.5->9 concrete source/test inspection; no generic sweep after substantive work. Focused2-file commit/tree clean. No duplicate fix or blocked merge retry.",
+      "follow_up": "Monthly#21 reread and replacement submitted; no checked actions/human comments. Corrected#24/prior-comment links; pending actions retained. Memory schema/storage validation pass."
     }
   ],
   "completed_actions": [],
@@ -153,7 +153,7 @@
     {
       "task": 4,
       "item": "issue-4-dec6-npm-patches",
-      "note": "Cross-spawn#23 published. Confirm DOMPurify draft3d17e64 by branch; then assess router7.18.5/proxy/terser/ws/glob/minimatch compatibility. Keep#8 XML reconciliation maintainer-owned; full scan required."
+      "note": "Cross-spawn#23 and DOMPurify#24 confirmed. Confirm router c03be16 draft by branch repo-assist/fix-issue-4-react-router-20261208. Next proxy/terser/ws/glob/minimatch compatibility; respect8PR cap and#8 hold. Full scan still required."
     }
   ]
 }
