@@ -14,8 +14,8 @@
     {
       "number": 4,
       "state": "commented",
-      "updated_at": "2026-12-09",
-      "note": "Router draft#25 published/head a235388 confirmed. Cross-spawn#23/DOMPurify#24 remain open; keep#4 open for remaining npm+jose findings and#8 hold. No new issue activity requiring repeated diagnosis."
+      "updated_at": "2026-12-10",
+      "note": "Dec9 scan still29/15; #8/23/24/25 unchanged. Remaining proxy4.2.2/terser5.51.3/ws7.5.14+8.23.0 fit parent ranges. Glob14.0.6/minimatch11.0.8 need existing pinned-override changes; no installs/tests yet. No duplicate comment at8PR cap."
     },
     {
       "number": 14,
@@ -90,18 +90,6 @@
       "follow_up": null
     },
     {
-      "area": "release",
-      "checked_at": "2026-12-09",
-      "result": "Patch-level router dependency remediation only; no API/schema/feature change. No separate release-preparation PR warranted.",
-      "follow_up": null
-    },
-    {
-      "area": "dependencies",
-      "checked_at": "2026-12-09",
-      "result": "c03be16 raises react-router-dom minimum to ^7.18.5 and locks router/dom7.18.5; all non-router records unchanged. Both current advisories fixed7.18.5; no exploitability claim for BrowserRouter SPA. DOMPurify#24 confirmed.",
-      "follow_up": "Router draft#25/head a235388 confirmed; do not duplicate. Remaining proxy/terser/ws/glob/minimatch, XML5.12.1/#8 hold and jose require work/full scan after capacity allows."
-    },
-    {
       "area": "build",
       "checked_at": "2026-12-09",
       "result": "Clean frontend npm ci, production/instrumented builds, docs build, broker build and just check pass. Frontend lint0errors/2existing warnings; existing docs CSS warning. Docs-install lock formatting semantically unchanged and restored.",
@@ -120,22 +108,34 @@
       "follow_up": null
     },
     {
-      "area": "repo_assist_prs",
-      "checked_at": "2026-12-09",
-      "result": "All8 drafts read incl checks/statuses/comments/reviews/threads. #10/12/13/22 clean+CI pass;#8 dirty/held;#23/24/25 settings-blocked. Router#25 published a235388; unit/integration/all E2E/container tiers pass,statuses empty.",
-      "follow_up": "Submitted first#25 settings diagnosis; no infra-only push. Await maintainer review and#8 authorized reconciliation. At8PR cap: maintenance only."
-    },
-    {
       "area": "ci",
       "checked_at": "2026-12-09",
       "result": "#25 Dependency review147924302541 log independently confirms unsupported repository/Dependency graph settings. CI gate fails; test tiers pass; docs skipped. No vulnerability verdict from review job.",
       "follow_up": "Maintainer check security-analysis settings/support and rerun. No gate relaxation; full scan remains required."
     },
     {
+      "area": "dependencies",
+      "checked_at": "2026-12-10",
+      "result": "Dec9 scan48403674047/job148659971363 still29 findings/15 package entries. Advisory metadata + lock parent ranges allow proxy4.2.2, terser5.51.3 and ws7.5.14/8.23.0; install/build compatibility not tested. No reachability/clean-scan claim.",
+      "follow_up": "After capacity: proxy/terser/ws lock patches. Glob14.0.6/minimatch11.0.8 also require revising existing pinned overrides (glob14.0.2, minimatch11.0.1); lock-only refresh cannot fix all copies. Keep XML5.12.1/#8 hold and jose migration queued."
+    },
+    {
+      "area": "repo_assist_prs",
+      "checked_at": "2026-12-10",
+      "result": "All8 drafts heads unchanged; read details/check runs/statuses/comments/reviews/threads. #10/12/13/22 clean+CI pass;#8 dirty/held;#23/24/25 unstable with previously diagnosed Dependency review failures. Separate statuses empty; no new human feedback.",
+      "follow_up": "At8PR cap: maintenance only. No redundant comments, infrastructure-only pushes or blocked merge retries. Await maintainer review/reconciliation/settings."
+    },
+    {
       "area": "hygiene",
-      "checked_at": "2026-12-09",
-      "result": "Selected6/1/2 maintenance-only. All13 open issues already labelled; oldest-first bodies/comments sweep: answered#3, active#5/#6, prior#4 findings/holds and diagnosed#11/#14-20 unchanged. No repeated issue comments or generic sweep.",
-      "follow_up": "Monthly#21 refresh submitted with actual#25/direct prior-comment links; no checked actions/human acknowledgements. Source tree unchanged; diff check pass. No local builds/tests needed or release PR warranted."
+      "checked_at": "2026-12-10",
+      "result": "Selected6/1/2 maintenance-only. All13 open issues and9 PRs already labelled; oldest-first bodies/comments sweep finds no new human activity. Task1 fallback2; latest#4 scan assessed and concrete patch/override candidates refined. Source unchanged; bash-n/diff check pass.",
+      "follow_up": "No generic sweep in maintenance-only mode. Monthly#21 refreshed with pending actions/direct#25 comment link; no checked actions/acknowledgements. No local builds/tests needed for investigation-only work."
+    },
+    {
+      "area": "release",
+      "checked_at": "2026-12-10",
+      "result": "Maintenance/investigation only; no product changes or release-preparation PR warranted.",
+      "follow_up": null
     }
   ],
   "completed_actions": [],
@@ -153,7 +153,7 @@
     {
       "task": 4,
       "item": "issue-4-dec6-npm-patches",
-      "note": "Cross-spawn#23, DOMPurify#24 and router#25/head a235388 confirmed. Next proxy/terser/ws/glob/minimatch compatibility when capacity permits; respect8PR cap and#8 hold. Full scan still required."
+      "note": "Capacity-held: proxy4.2.2, terser5.51.3, ws7.5.14/8.23.0 fit parent ranges; validate targeted locks/builds. Glob14.0.6/minimatch11.0.8 require revising existing pins, not lock-only. #23/24/25 open; #8 hold; fresh full scan needed."
     }
   ]
 }
