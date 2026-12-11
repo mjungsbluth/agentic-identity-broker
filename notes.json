@@ -14,8 +14,8 @@
     {
       "number": 4,
       "state": "commented",
-      "updated_at": "2026-12-10",
-      "note": "Dec9 scan still29/15; #8/23/24/25 unchanged. Remaining proxy4.2.2/terser5.51.3/ws7.5.14+8.23.0 fit parent ranges. Glob14.0.6/minimatch11.0.8 need existing pinned-override changes; no installs/tests yet. No duplicate comment at8PR cap."
+      "updated_at": "2026-12-11",
+      "note": "Submitted Dec10 new-Go-blocker diagnosis: six symbol advisories, reported fixes Go1.27.5/x-net0.64.0; root scan exits before later modules/OSV. Upgrade scope7 directives/4 pinned builders+rebuilt artifacts. Candidate queued at8PR cap; npm/jose backlog remains."
     },
     {
       "number": 14,
@@ -114,32 +114,37 @@
       "follow_up": "Maintainer check security-analysis settings/support and rerun. No gate relaxation; full scan remains required."
     },
     {
-      "area": "dependencies",
-      "checked_at": "2026-12-10",
-      "result": "Dec9 scan48403674047/job148659971363 still29 findings/15 package entries. Advisory metadata + lock parent ranges allow proxy4.2.2, terser5.51.3 and ws7.5.14/8.23.0; install/build compatibility not tested. No reachability/clean-scan claim.",
-      "follow_up": "After capacity: proxy/terser/ws lock patches. Glob14.0.6/minimatch11.0.8 also require revising existing pinned overrides (glob14.0.2, minimatch11.0.1); lock-only refresh cannot fix all copies. Keep XML5.12.1/#8 hold and jose migration queued."
-    },
-    {
-      "area": "repo_assist_prs",
-      "checked_at": "2026-12-10",
-      "result": "All8 drafts heads unchanged; read details/check runs/statuses/comments/reviews/threads. #10/12/13/22 clean+CI pass;#8 dirty/held;#23/24/25 unstable with previously diagnosed Dependency review failures. Separate statuses empty; no new human feedback.",
-      "follow_up": "At8PR cap: maintenance only. No redundant comments, infrastructure-only pushes or blocked merge retries. Await maintainer review/reconciliation/settings."
-    },
-    {
-      "area": "hygiene",
-      "checked_at": "2026-12-10",
-      "result": "Selected6/1/2 maintenance-only. All13 open issues and9 PRs already labelled; oldest-first bodies/comments sweep finds no new human activity. Task1 fallback2; latest#4 scan assessed and concrete patch/override candidates refined. Source unchanged; bash-n/diff check pass.",
-      "follow_up": "No generic sweep in maintenance-only mode. Monthly#21 refreshed with pending actions/direct#25 comment link; no checked actions/acknowledgements. No local builds/tests needed for investigation-only work."
-    },
-    {
       "area": "release",
       "checked_at": "2026-12-10",
       "result": "Maintenance/investigation only; no product changes or release-preparation PR warranted.",
       "follow_up": null
+    },
+    {
+      "area": "dependencies",
+      "checked_at": "2026-12-11",
+      "result": "Dec10 scan48665161968/job149576236886 now exits at root govulncheck: six symbol advisories GO-2026-7052/7051/7049/7039/7038/7037; reports Go1.27.5 fixes, first two also x/net0.64.0. Root pins1.27.4/x/net0.62.0; gosec0. Later modules/OSV not reached; no fresh npm verdict.",
+      "follow_up": "At capacity: queue Go1.27.5 across7 modules,4 digest-pinned builder images and rebuild artifacts; x/net0.64.0 with transitive compatibility/full verification. Keep prior npm/jose backlog; no exploitability or clean-scan claim."
+    },
+    {
+      "area": "repo_assist_prs",
+      "checked_at": "2026-12-11",
+      "result": "All8 draft heads unchanged. Read details, check runs, separate statuses, comments/reviews/threads. #10/12/13/22 clean with passing gates; #8 dirty/held; #23/24/25 unstable with previously diagnosed Dependency review failures. Statuses empty; no new human feedback.",
+      "follow_up": "Maintenance-only. No redundant PR comments, infrastructure-only pushes or blocked merge retries. Await maintainer review/reconciliation/settings."
+    },
+    {
+      "area": "hygiene",
+      "checked_at": "2026-12-11",
+      "result": "Selected6/1/2 maintenance-only. All13 open issues and9 PRs labelled; Task1 fallback2. Oldest-first issue/comment sweep: no new human activity. Investigated materially changed Dec10 scan for#4 and submitted one diagnosis. No generic sweep or new PR at cap; source unchanged.",
+      "follow_up": "Monthly#21 pending actions reread; no checked items/acknowledgements. bash-n and git diff check pass; rg unavailable, used grep. No local builds/tests needed for investigation-only work."
     }
   ],
   "completed_actions": [],
   "priorities": [
+    {
+      "task": 3,
+      "item": "issue-4-go-dec10",
+      "note": "Capacity-held: Dec10 root govulncheck six symbol advisories; reported fixes Go1.27.5/x-net0.64.0. Upgrade7 module directives/4 pinned builders; validate digests/transitives, rebuild artifacts/full gate. No exception extension. Later module/OSV scans not reached."
+    },
     {
       "task": 6,
       "item": "pr-8-maintainer-blocked",
