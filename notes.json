@@ -114,28 +114,28 @@
       "follow_up": "Maintainer check security-analysis settings/support and rerun. No gate relaxation; full scan remains required."
     },
     {
-      "area": "hygiene",
-      "checked_at": "2026-12-12",
-      "result": "Selected6/1/2 maintenance-only; all13issues/9PRs labelled, Task1 fallback2. Complete oldest-first comment sweep: no human activity. Latest#4 scan repeats blocker. Monthly#21 no checked actions/comments. No generic sweep permitted or substantive output warranted.",
-      "follow_up": "Noop; monthly issue left unchanged to avoid activity-only noise. bash-n/diff check pass; source clean. No local builds/tests for read-only assessment."
-    },
-    {
-      "area": "release",
-      "checked_at": "2026-12-12",
-      "result": "Maintenance/investigation only, no product changes or release-preparation PR warranted.",
-      "follow_up": null
+      "area": "repo_assist_prs",
+      "checked_at": "2026-12-14",
+      "result": "All8 heads unchanged; read details/check runs/separate statuses/comments/reviews/threads. #10/12/13/22 clean with passing gates; #8 dirty/held; #23/24/25 retain diagnosed Dependency review failures. Separate statuses empty; no human feedback.",
+      "follow_up": "Maintenance-only6/1/2; no repeated comments, infrastructure-only pushes or blocked merge retry. Await maintainer settings/reconciliation/review."
     },
     {
       "area": "dependencies",
-      "checked_at": "2026-12-13",
-      "result": "Dec12 scan49032698999/job150820209350 repeats6 root symbol advisories; exits at GO-2026-7052. Reported fixes remain Go1.27.5/x-net0.64.0; source still selects1.27.4/0.62.0. security-scan.sh confirms later modules/OSV not reached; no fresh npm verdict.",
-      "follow_up": "Retain capacity-held Go/npm/jose candidates and #8 hold. No repeated response, exploitability claim, exception extension or gate change."
+      "checked_at": "2026-12-14",
+      "result": "Dec13 scan49167024162/job151248822631 repeats6 root symbol advisories; exits at GO-2026-7052. Reported fixes remain Go1.27.5/x-net0.64.0; root still1.27.4/0.62.0. Scanner source confirms later modules/OSV not reached; no fresh npm verdict.",
+      "follow_up": "Retain capacity-held Go/npm/jose candidates and #8 hold. No exploitability claim, exception extension or gate change."
     },
     {
-      "area": "repo_assist_prs",
-      "checked_at": "2026-12-13",
-      "result": "All8 heads unchanged; read details/check runs/statuses/comments/reviews/threads. #10/12/13/22 clean with passing gates; #8 dirty/held; #23/24/25 unstable with previously diagnosed Dependency review failures. Separate statuses empty; no human feedback.",
-      "follow_up": "Maintenance-only Tasks6/1/2 assessed. All13 open issues labelled; oldest-first comment sweep found no new human activity. #4 latest scan repeats known blocker. No generic sweep permitted; no redundant comments or blocked pushes."
+      "area": "hygiene",
+      "checked_at": "2026-12-14",
+      "result": "All13 open issues/9PRs labelled; Task1 fallback2. Oldest-first complete comment sweep found no new human activity. #3 answered/#5 active#6; remaining investigations unchanged. Monthly#21 no checked actions/comments. Source clean; bash-n/diff checks pass.",
+      "follow_up": "Noop; no new substantive finding or monthly update. No generic sweep allowed at capacity; no local builds/tests for read-only assessment."
+    },
+    {
+      "area": "release",
+      "checked_at": "2026-12-14",
+      "result": "Maintenance/investigation only; no product changes or release-preparation PR warranted.",
+      "follow_up": null
     }
   ],
   "completed_actions": [],
