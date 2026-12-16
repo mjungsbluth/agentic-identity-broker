@@ -115,25 +115,25 @@
     },
     {
       "area": "repo_assist_prs",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-16",
       "result": "All8 heads unchanged; read details/check runs/separate statuses/comments/reviews/threads. #10/12/13/22 clean with passing gates; #8 dirty/held; #23/24/25 retain diagnosed Dependency review failures. Separate statuses empty; no human feedback.",
       "follow_up": "Maintenance-only6/1/2; no repeated comments, infrastructure-only pushes or blocked merge retry. Await maintainer settings/reconciliation/review."
     },
     {
       "area": "dependencies",
-      "checked_at": "2026-12-15",
-      "result": "Latest scan49440683386/job152189035982 repeats6 root symbol advisories; exits at GO-2026-7052. Reported fixes remain Go1.27.5/x-net0.64.0; root still1.27.4/0.62.0. Scanner source confirms later modules/OSV not reached; no fresh npm verdict.",
+      "checked_at": "2026-12-16",
+      "result": "Latest scan49700487487/job153096330764 repeats6 root symbol advisories; exits at GO-2026-7052. Reported fixes remain Go1.27.5/x-net0.64.0; root still1.27.4/0.62.0. Scanner source confirms later modules/OSV not reached; no fresh npm verdict.",
       "follow_up": "Retain capacity-held Go/npm/jose candidates and #8 hold. No exploitability claim, exception extension or gate change."
     },
     {
       "area": "hygiene",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-16",
       "result": "All13 open issues/9PRs labelled; Task1 fallback2. Oldest-first complete comment sweep found no new human activity. #3 answered/#5 active#6; remaining investigations unchanged. Monthly#21 no checked actions/comments. Source clean; bash-n/diff checks pass.",
       "follow_up": "Noop; no new substantive finding or monthly update. No generic sweep allowed at capacity; no local builds/tests for read-only assessment."
     },
     {
       "area": "release",
-      "checked_at": "2026-12-15",
+      "checked_at": "2026-12-16",
       "result": "Maintenance/investigation only; no product changes or release-preparation PR warranted.",
       "follow_up": null
     }
