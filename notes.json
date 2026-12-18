@@ -114,22 +114,22 @@
       "follow_up": "Maintainer check security-analysis settings/support and rerun. No gate relaxation; full scan remains required."
     },
     {
-      "area": "dependencies",
-      "checked_at": "2026-12-17",
-      "result": "Latest50059403296/job154325956107 repeats6 root symbol advisories; exits at GO-2026-7052. Reported fixes Go1.27.5/x-net0.64.0;7 directives remain1.27.4/root x-net0.62.0. Scanner source confirms later modules/OSV not reached.",
-      "follow_up": "Retain capacity-held Go/npm/jose candidates and #8 hold; no new npm verdict, exploitability claim, exception extension or gate change."
-    },
-    {
       "area": "repo_assist_prs",
       "checked_at": "2026-12-18",
-      "result": "06:01UTC: all8 heads unchanged; details, all check pages, separate statuses, comments/reviews/threads read. #10/12/13/22 clean/pass; #8 dirty/held; #23/24/25 unchanged Dependency review failures. Statuses empty; no human feedback.",
+      "result": "18:00UTC: all8 heads unchanged; details, every check page, separate statuses, comments/reviews/threads read. #10/12/13/22 clean/pass; #8 dirty/held; #23/24/25 unchanged Dependency review failures. Statuses empty; no human feedback.",
       "follow_up": "Maintenance-only6/1/2. Await maintainer review/settings/reconciliation; no redundant comments, infrastructure-only push or blocked merge retry."
+    },
+    {
+      "area": "dependencies",
+      "checked_at": "2026-12-18",
+      "result": "Latest50297943095/job155144372253 repeats6 root symbol advisories; exits1. Reported fixes Go1.27.5/x-net0.64.0;7 directives remain1.27.4/root x-net0.62.0. Scanner source confirms later modules/OSV not reached.",
+      "follow_up": "Retain capacity-held Go/npm/jose candidates and #8 hold; no new npm verdict, exploitability claim, exception extension or gate change."
     },
     {
       "area": "hygiene",
       "checked_at": "2026-12-18",
-      "result": "All13 issues/9PRs labelled; Task1 fallback2. Oldest-first issue/comment sweep: #3 answered, #5 active#6, no new human activity. Monthly#21 no checked actions/comments. Latest security run remains50059403296; manifest/scanner control flow unchanged. bash-n/diff checks pass; source tree clean.",
-      "follow_up": "Noop; no monthly update or generic sweep at capacity. No builds/tests for read-only assessment. rg unavailable; grep used for bounded source lookup."
+      "result": "All13 issues/9PRs labelled; Task1 fallback2. Oldest-first issue/comment sweep: #3 answered (accepted chi ADR checked), #5 active#6, no new human activity. Monthly#21 no checked actions/comments. Latest security scan repeats prior blocker. bash-n/diff checks pass; source tree clean.",
+      "follow_up": "Noop; no monthly update or generic sweep at capacity. No builds/tests for read-only assessment."
     },
     {
       "area": "release",
