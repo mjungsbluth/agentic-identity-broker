@@ -58,16 +58,22 @@
       "state": "commented",
       "updated_at": "2026-12-06",
       "note": "Submitted one independent diagnosis:46309486629/46387408907 each sole inference request HTTP429 quota exceeded; publishing/memory success. No provider retry."
+    },
+    {
+      "number": 26,
+      "state": "awaiting_clarification",
+      "updated_at": "2027-01-01",
+      "note": "Both50657148145/50743191946 fail Execute Pi CLI; detection/publication/memory succeed; conclusion Handle agent failure. Submitted request for sanitized driver error. Underlying cause unproven; no quota assumption or application patch."
     }
   ],
   "fixes": [
     {
       "issue": 4,
-      "pr": null,
-      "branch": "repo-assist/eng-npm-build-tool-patches-20270101",
+      "pr": 37,
+      "branch": "repo-assist/eng-npm-build-tool-patches-20270101-8b7e2b272839b7eb",
       "status": "open",
       "updated_at": "2027-01-01",
-      "note": "Commit9a9856a: focused3file npm patch; draft intent #37. Check live PR next run before retrying. Builds/checks/261tests pass; full verification/audit time out. Partial remediation only."
+      "note": "Published draft37/head70cb3aca confirmed; tests/builds pass in CI. Dependency review unsupported settings blocker; first diagnosis submitted. Partial remediation only; no duplicate PR."
     }
   ],
   "checks": [
@@ -96,22 +102,10 @@
       "follow_up": null
     },
     {
-      "area": "ci",
-      "checked_at": "2026-12-09",
-      "result": "#25 Dependency review147924302541 log independently confirms unsupported repository/Dependency graph settings. CI gate fails; test tiers pass; docs skipped. No vulnerability verdict from review job.",
-      "follow_up": "Maintainer check security-analysis settings/support and rerun. No gate relaxation; full scan remains required."
-    },
-    {
       "area": "hygiene",
       "checked_at": "2026-12-20",
       "result": "All13 issues/9PRs labelled; Task1 fallback2. Oldest-first comments read: #3 answer agrees with accepted chi ADR; #5 active#6; existing investigations unchanged. Monthly#21 no checked actions/comments. Source tree clean/diff check passes.",
       "follow_up": "Noop: no redundant issue replies, monthly update or generic sweep at capacity. rg unavailable; source assessment used read/grep. No code changes/builds/tests."
-    },
-    {
-      "area": "dependencies",
-      "checked_at": "2027-01-01",
-      "result": "Fresh npm audit confirms terser/proxy/ws findings. Locked terser5.51.4, proxy4.2.2/httpxy0.5.6, ws7.5.16+8.23.4. Clean installs/trees pass; unrelated records unchanged.",
-      "follow_up": "Post-update audits time out; no clean verdict. Dec31 root Go scan repeats6 findings; remaining Go/jose/npm need work."
     },
     {
       "area": "build",
@@ -126,16 +120,28 @@
       "follow_up": "Full integration/E2E not run; full verification required in CI."
     },
     {
-      "area": "repo_assist_prs",
-      "checked_at": "2027-01-01",
-      "result": "Four live drafts22-25; #8/10/12/13 now closed unmerged. No automatic reopening/replacement. One new dependency draft intended within limit.",
-      "follow_up": "Confirm new draft publication/number next run; existing settings comments unacknowledged. Closed XML remediation needs maintainer disposition."
-    },
-    {
       "area": "release",
       "checked_at": "2027-01-01",
       "result": "Build-tool patch only; no separate release-preparation PR warranted.",
       "follow_up": null
+    },
+    {
+      "area": "repo_assist_prs",
+      "checked_at": "2027-01-01",
+      "result": "Five live drafts22-25/37; heads and both check/status APIs read. #22 gate passes; #23-25/37 review+gate fail; no conflicts. #37 head70cb3aca publication confirmed, tests/builds pass.",
+      "follow_up": "Submitted first#37 settings diagnosis; no infrastructure-only push. Existing#23-25 comments unchanged; do not duplicate."
+    },
+    {
+      "area": "ci",
+      "checked_at": "2027-01-01",
+      "result": "#37 review164464817552 says unsupported repository/Dependency graph required; no vulnerability verdict. Independently checked#26 runs: Execute Pi CLI failures, publication/memory success.",
+      "follow_up": "Maintainer settings/support check and rerun; #26 sanitized driver error requested, underlying cause unknown."
+    },
+    {
+      "area": "dependencies",
+      "checked_at": "2027-01-01",
+      "result": "Latest scan53155146369 repeats6 called findings; Go1.27.5/x-net0.64.0 fixes. Source confirms7 modules Go1.27.4/root x-net0.62.0 and4 pinned Go builders; scan exits on first unexcepted advisory before later tiers.",
+      "follow_up": "Published#37 covers npm build-tool subset. Separate Go candidate needs verified digests/transitives/builds/full gate; no exception extension or clean scan verdict."
     }
   ],
   "completed_actions": [],
@@ -153,7 +159,7 @@
     {
       "task": 4,
       "item": "issue-4-dec6-npm-patches",
-      "note": "Submitted terser5.51.4/proxy4.2.2/ws7.5.16+8.23.4 draft. Confirm publication next run. Remaining glob/minimatch pins require reassessment; fresh audit and full scan needed."
+      "note": "Published#37/head70cb3aca confirmed; dependency-review settings blocker diagnosed. Remaining glob/minimatch pins need reassessment; full scan required."
     },
     {
       "task": 10,
@@ -163,7 +169,7 @@
     {
       "task": 2,
       "item": "investigate-26-35",
-      "note": "New incomplete-result issues26-35 have no recorded substantive diagnosis. Investigate individually from original/follow-up run evidence; do not assume earlier HTTP429 cause."
+      "note": "Investigated#26 original/follow-up: driver failures, publication/memory success; sanitized error requested, cause unproven. Resume#27-35 individually; do not assume quota."
     }
   ]
 }
