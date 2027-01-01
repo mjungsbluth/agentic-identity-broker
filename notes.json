@@ -8,14 +8,14 @@
     {
       "number": 11,
       "state": "commented",
-      "updated_at": "2026-11-20",
-      "note": "Diagnosed rejected #8 merge: incoming base workflow changes require unavailable authorization. Submitted bug label and explanation. Pause automated merge retries; maintainer reconciliation needed."
+      "updated_at": "2027-01-01",
+      "note": "Prior rejected workflow-containing #8 merge remains unapplied; #8 now closed unmerged. No reopening or merge retry. Maintainer disposition needed for XML remediation."
     },
     {
       "number": 4,
       "state": "commented",
-      "updated_at": "2026-12-11",
-      "note": "Submitted Dec10 new-Go-blocker diagnosis: six symbol advisories, reported fixes Go1.27.5/x-net0.64.0; root scan exits before later modules/OSV. Upgrade scope7 directives/4 pinned builders+rebuilt artifacts. Candidate queued at8PR cap; npm/jose backlog remains."
+      "updated_at": "2027-01-01",
+      "note": "Submitted partial npm build-tool draft/comment: terser5.51.4, proxy4.2.2/httpxy0.5.6, ws7.5.16/8.23.4. Builds/checks/261tests pass; full verify/audit time out. Go/jose/other npm remain; #8 closed unmerged."
     },
     {
       "number": 14,
@@ -63,11 +63,11 @@
   "fixes": [
     {
       "issue": 4,
-      "pr": 8,
-      "branch": "repo-assist/fix-issue-4-docs-xml-parser-ae28a5891f373502",
+      "pr": null,
+      "branch": "repo-assist/eng-npm-build-tool-patches-20270101",
       "status": "open",
-      "updated_at": "2026-12-06",
-      "note": "Head254006f unchanged; #8 still dirty/maintainer-blocked. Dec6 XML advisory also affects target5.12.0; next target5.12.1 after authorized reconciliation. Do not retry workflow-containing merge or duplicate PR."
+      "updated_at": "2027-01-01",
+      "note": "Commit9a9856a: focused3file npm patch; draft intent #37. Check live PR next run before retrying. Builds/checks/261tests pass; full verification/audit time out. Partial remediation only."
     }
   ],
   "checks": [
@@ -90,18 +90,6 @@
       "follow_up": null
     },
     {
-      "area": "build",
-      "checked_at": "2026-12-09",
-      "result": "Clean frontend npm ci, production/instrumented builds, docs build, broker build and just check pass. Frontend lint0errors/2existing warnings; existing docs CSS warning. Docs-install lock formatting semantically unchanged and restored.",
-      "follow_up": "Full just verify stops at OSV API TLS certificate validation(exit127) after static/gosec/govulncheck; later tiers not reached. No bypass or clean scan."
-    },
-    {
-      "area": "tests",
-      "checked_at": "2026-12-09",
-      "result": "Router version assertion fails before update and passes after. All261 frontend tests/29files pass, including App route suite. npm ls resolves both router packages7.18.5. Semantic lock assertions/diff checks pass.",
-      "follow_up": "Full integration/E2E remain for CI; no application/API/test helper changes."
-    },
-    {
       "area": "code",
       "checked_at": "2026-12-09",
       "result": "Task5 inspected API-cache key/TTL/wildcard invalidation and consent session-token cache bypass. No justified low-risk refactor selected. Local fallback9 read App route assertions and ran full frontend suite rather than adding duplicate tests.",
@@ -114,27 +102,39 @@
       "follow_up": "Maintainer check security-analysis settings/support and rerun. No gate relaxation; full scan remains required."
     },
     {
-      "area": "dependencies",
-      "checked_at": "2026-12-19",
-      "result": "Latest50485335036/job155776029837 repeats6 root symbol advisories; exits1. Reported fixes Go1.27.5/x-net0.64.0; manifest remains1.27.4/x-net0.62.0. Scanner source confirms later modules/OSV not reached.",
-      "follow_up": "Retain capacity-held Go/npm/jose candidates and #8 hold. No refreshed npm verdict, exception extension or gate change."
-    },
-    {
-      "area": "repo_assist_prs",
-      "checked_at": "2026-12-20",
-      "result": "05:47UTC: all8 heads unchanged; details, complete check pages, separate statuses, comments/reviews/threads read. #10/12/13/22 clean/pass; #8 dirty/held; #23/24/25 unchanged review-settings failures. New stale bot notices on #8/#10; no human feedback.",
-      "follow_up": "Maintainer review needed before stale closure; workflow uses30d stale+7d close. No timer-reset comment, exemption change, blocked merge retry or infrastructure-only push."
-    },
-    {
       "area": "hygiene",
       "checked_at": "2026-12-20",
       "result": "All13 issues/9PRs labelled; Task1 fallback2. Oldest-first comments read: #3 answer agrees with accepted chi ADR; #5 active#6; existing investigations unchanged. Monthly#21 no checked actions/comments. Source tree clean/diff check passes.",
       "follow_up": "Noop: no redundant issue replies, monthly update or generic sweep at capacity. rg unavailable; source assessment used read/grep. No code changes/builds/tests."
     },
     {
+      "area": "dependencies",
+      "checked_at": "2027-01-01",
+      "result": "Fresh npm audit confirms terser/proxy/ws findings. Locked terser5.51.4, proxy4.2.2/httpxy0.5.6, ws7.5.16+8.23.4. Clean installs/trees pass; unrelated records unchanged.",
+      "follow_up": "Post-update audits time out; no clean verdict. Dec31 root Go scan repeats6 findings; remaining Go/jose/npm need work."
+    },
+    {
+      "area": "build",
+      "checked_at": "2027-01-01",
+      "result": "Production/instrumented frontend, docs and broker builds pass; just check0issues. Frontend lint0errors/2existing warnings; docs existing CSS warning.",
+      "follow_up": "Initial static attempt timed out; standalone rerun passed. Full just verify timed out at root govulncheck after gosec0issues; later tiers not reached."
+    },
+    {
+      "area": "tests",
+      "checked_at": "2027-01-01",
+      "result": "All261 frontend tests/29files pass. Task9 inspected App routes and Vite minifier/coverage config; no duplicate test added. Focused lock assertion rejects base and passes patch; package set/unrelated records unchanged.",
+      "follow_up": "Full integration/E2E not run; full verification required in CI."
+    },
+    {
+      "area": "repo_assist_prs",
+      "checked_at": "2027-01-01",
+      "result": "Four live drafts22-25; #8/10/12/13 now closed unmerged. No automatic reopening/replacement. One new dependency draft intended within limit.",
+      "follow_up": "Confirm new draft publication/number next run; existing settings comments unacknowledged. Closed XML remediation needs maintainer disposition."
+    },
+    {
       "area": "release",
-      "checked_at": "2026-12-20",
-      "result": "Maintenance/investigation only; no product changes or release-preparation PR warranted.",
+      "checked_at": "2027-01-01",
+      "result": "Build-tool patch only; no separate release-preparation PR warranted.",
       "follow_up": null
     }
   ],
@@ -143,12 +143,7 @@
     {
       "task": 3,
       "item": "issue-4-go-dec10",
-      "note": "Capacity-held: Dec10 root govulncheck six symbol advisories; reported fixes Go1.27.5/x-net0.64.0. Upgrade7 module directives/4 pinned builders; validate digests/transitives, rebuild artifacts/full gate. No exception extension. Later module/OSV scans not reached."
-    },
-    {
-      "task": 6,
-      "item": "pr-8-maintainer-blocked",
-      "note": "Keep rejected merge retries paused. Maintainer reconciliation/settings action needed; new XML advisory also requires5.12.1 rather than #8 target5.12.0. Confirm live head before claiming applied updates."
+      "note": "Capacity now permits Go candidate: seven module directives/four pinned builders and x-net. Latest Dec31 scan still reports6 root advisories; fixes Go1.27.5/x-net0.64.0. Validate digests/transitives/artifacts/full gate; no exception extension."
     },
     {
       "task": 10,
@@ -158,12 +153,17 @@
     {
       "task": 4,
       "item": "issue-4-dec6-npm-patches",
-      "note": "Capacity-held: proxy4.2.2, terser5.51.3, ws7.5.14/8.23.0 fit parent ranges; validate targeted locks/builds. Glob14.0.6/minimatch11.0.8 require revising existing pins, not lock-only. #23/24/25 open; #8 hold; fresh full scan needed."
+      "note": "Submitted terser5.51.4/proxy4.2.2/ws7.5.16+8.23.4 draft. Confirm publication next run. Remaining glob/minimatch pins require reassessment; fresh audit and full scan needed."
     },
     {
-      "task": 6,
-      "item": "pr-8-10-stale-review",
-      "note": "Dec20 new stale notices on#8/#10; workflow closes after7d inactivity. Maintainer review/disposition needed. No bot timer bumps/exemption edits; #8 reconciliation hold remains."
+      "task": 10,
+      "item": "closed-drafts-disposition",
+      "note": "#8/10/12/13 closed unmerged by stale bot Dec27-29. Do not reopen or replace automatically. XML fix remains outstanding; ask maintainer disposition before resuming previously blocked work."
+    },
+    {
+      "task": 2,
+      "item": "investigate-26-35",
+      "note": "New incomplete-result issues26-35 have no recorded substantive diagnosis. Investigate individually from original/follow-up run evidence; do not assume earlier HTTP429 cause."
     }
   ]
 }
