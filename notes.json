@@ -2,7 +2,7 @@
   "version": 1,
   "cursors": {
     "labelling_after": null,
-    "investigation_after": null
+    "investigation_after": 28
   },
   "issues": [
     {
@@ -64,6 +64,18 @@
       "state": "awaiting_clarification",
       "updated_at": "2027-01-01",
       "note": "Both50657148145/50743191946 fail Execute Pi CLI; detection/publication/memory succeed; conclusion Handle agent failure. Submitted request for sanitized driver error. Underlying cause unproven; no quota assumption or application patch."
+    },
+    {
+      "number": 27,
+      "state": "awaiting_clarification",
+      "updated_at": "2027-01-02",
+      "note": "Independently checked50901603788/50996660359/51151744741: Execute Pi CLI fails; detection/publication/memory succeed; Handle agent failure fails. Bounded logs lack cause. Submitted sanitized driver-error request; no quota assumption or patch."
+    },
+    {
+      "number": 28,
+      "state": "awaiting_clarification",
+      "updated_at": "2027-01-02",
+      "note": "Independently checked51267669328/51417658450: Execute Pi CLI fails; detection/publication/memory succeed; Handle agent failure fails. Bounded logs lack cause. Submitted sanitized driver-error request; no speculative fix."
     }
   ],
   "fixes": [
@@ -120,12 +132,6 @@
       "follow_up": "Full integration/E2E not run; full verification required in CI."
     },
     {
-      "area": "release",
-      "checked_at": "2027-01-01",
-      "result": "Build-tool patch only; no separate release-preparation PR warranted.",
-      "follow_up": null
-    },
-    {
       "area": "repo_assist_prs",
       "checked_at": "2027-01-01",
       "result": "Five live drafts22-25/37; heads and both check/status APIs read. #22 gate passes; #23-25/37 review+gate fail; no conflicts. #37 head70cb3aca publication confirmed, tests/builds pass.",
@@ -133,15 +139,21 @@
     },
     {
       "area": "ci",
-      "checked_at": "2027-01-01",
-      "result": "#37 review164464817552 says unsupported repository/Dependency graph required; no vulnerability verdict. Independently checked#26 runs: Execute Pi CLI failures, publication/memory success.",
-      "follow_up": "Maintainer settings/support check and rerun; #26 sanitized driver error requested, underlying cause unknown."
+      "checked_at": "2027-01-02",
+      "result": "Task2 independently assessed five runs for27/28; agent driver failure, downstream success. Bounded agent-log reads contain no causal error. Current lock separates incomplete reporting from driver-failure handling.",
+      "follow_up": "Sanitized execution error requested once on each issue. Resume29-35 individually; no retries or control changes."
     },
     {
       "area": "dependencies",
-      "checked_at": "2027-01-01",
-      "result": "Latest scan53155146369 repeats6 called findings; Go1.27.5/x-net0.64.0 fixes. Source confirms7 modules Go1.27.4/root x-net0.62.0 and4 pinned Go builders; scan exits on first unexcepted advisory before later tiers.",
-      "follow_up": "Published#37 covers npm build-tool subset. Separate Go candidate needs verified digests/transitives/builds/full gate; no exception extension or clean scan verdict."
+      "checked_at": "2027-01-02",
+      "result": "Tasks4/3: existing4 fixes remain active; seven Go1.27.4 modules/x-net0.62.0 and pinned builders persist. Sample-agent GO-2026-6911 exception expired Dec31 in both scanner/config. Referenced upstream1164 closed; latest mcp-go1.10.0, fix equivalence unproven.",
+      "follow_up": "Validate advisory6911 against upstream fix/release and sample-agent reachability; do not extend exception or infer a clean scan. Separate Go candidate needs verified image digests and full gate."
+    },
+    {
+      "area": "release",
+      "checked_at": "2027-01-02",
+      "result": "Investigation only; no new code or release-preparation PR warranted.",
+      "follow_up": null
     }
   ],
   "completed_actions": [],
@@ -169,7 +181,12 @@
     {
       "task": 2,
       "item": "investigate-26-35",
-      "note": "Investigated#26 original/follow-up: driver failures, publication/memory success; sanitized error requested, cause unproven. Resume#27-35 individually; do not assume quota."
+      "note": "26-28 independently investigated; sanitized driver errors requested, causes unproven. Resume29-35 individually without assuming quota exhaustion."
+    },
+    {
+      "task": 4,
+      "item": "issue-4-expired-mcp-exception",
+      "note": "GO-2026-6911 sample-agent exception expired Dec31 in security-scan.sh and osv config. Referenced upstream1164 now closed; latest mcp-go1.10.0. Verify exact advisory/fix and client compatibility before upgrade; no exception extension or exploit testing."
     }
   ]
 }
